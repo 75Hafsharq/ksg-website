@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSG Investment Group | Capital Markets & M&A Advisory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold-primary: #C9A962;
+            --gold-light: #E5D4A1;
+            --gold-dark: #8B7355;
+            --black-primary: #0A0A0A;
+            --black-secondary: #141414;
+            --white-off: #F5F5F0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black-primary);
+            color: var(--white-off);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 98, 0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 50%, var(--gold-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glass Effect */
+        .glass {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(201, 169, 98, 0.1);
+            border-color: rgba(201, 169, 98, 0.3);
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Stats Counter Animation */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Grid Pattern Background */
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(201, 169, 98, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 169, 98, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#C9A962] to-[#8B7355] flex items-center justify-center text-black font-bold text-xl rounded-sm">K</div>
+                    <span class="text-2xl font-serif tracking-wider text-white">KSG</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#overview" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-[#C9A962] transition-colors">Overview</a>
+                    <a href="#track-record" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-[#C9A962] transition-colors">Track Record</a>
+                    <a href="#active-mandates" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-[#C9A962] transition-colors">Active Mandates</a>
+                    <a href="#expertise" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-[#C9A962] transition-colors">Expertise</a>
+                    <a href="#network" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-[#C9A962] transition-colors">Network</a>
+                    <a href="#contact" class="px-6 py-2 border border-[#C9A962] text-[#C9A962] hover:bg-[#C9A962] hover:text-black transition-all duration-300 text-sm uppercase tracking-widest">Contact</a>
+                </div>
+                
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-[#C9A962]/20">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#overview" class="block text-gray-300 hover:text-[#C9A962]">Overview</a>
+                <a href="#track-record" class="block text-gray-300 hover:text-[#C9A962]">Track Record</a>
+                <a href="#active-mandates" class="block text-gray-300 hover:text-[#C9A962]">Active Mandates</a>
+                <a href="#expertise" class="block text-gray-300 hover:text-[#C9A962]">Expertise</a>
+                <a href="#network" class="block text-gray-300 hover:text-[#C9A962]">Network</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden grid-pattern">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-black/95 to-[#0A0A0A]"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-[#C9A962]/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-0 w-96 h-96 bg-[#C9A962]/5 rounded-full blur-3xl"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+            <div class="animate-fade-in-up">
+                <p class="text-[#C9A962] uppercase tracking-[0.3em] text-sm mb-6 font-medium">Independent Consultant</p>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight">
+                    Hossein <span class="text-gold-gradient italic">Afshar</span>
+                </h1>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-[#C9A962] to-transparent mx-auto mb-8"></div>
+                <p class="text-xl md:text-2xl text-gray-400 font-light max-w-3xl mx-auto mb-4">
+                    Capital Markets & M&A Advisory
+                </p>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-12">
+                    Global Transaction Execution $15M - $700M+ • Strategic Advisory $900M+ Total Capital Raised
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-400">
+                    <span class="flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-[#C9A962]"></i> 4 Continents Active</span>
+                    <span class="w-px h-4 bg-gray-700 hidden md:block"></span>
+                    <span class="flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-[#C9A962]"></i> Institutional Capital Standards</span>
+                    <span class="w-px h-4 bg-gray-700 hidden md:block"></span>
+                    <span class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-[#C9A962]"></i> Cross-Border Excellence</span>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-float">
+                <a href="#overview" class="text-gray-500 hover:text-[#C9A962] transition-colors">
+                    <i data-lucide="chevron-down" class="w-8 h-8"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-24 bg-[#0A0A0A] relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Professional <span class="text-gold-gradient">Overview</span></h2>
+                    <div class="w-16 h-1 bg-[#C9A962] mb-8"></div>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        Accomplished investment advisor with a proven ability to structure and originate complex, high-value transactions across energy, technology, and financial sectors. Over the past several years, I have facilitated hundreds of millions in capital raises and advised international corporations, funds, and developers across the US, UK, EU, and UAE.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Recognized for visionary leadership, client trust, and the capacity to connect global capital with strategic opportunities. I bring investors and buyers for capital markets and M&A transactions, specializing in control buyout transactions and cross-border deals.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-2 border-[#C9A962] pl-4">
+                            <h4 class="text-white font-medium mb-1">Global Deal Origination</h4>
+                            <p class="text-gray-500 text-sm">Cross-border execution</p>
+                        </div>
+                        <div class="border-l-2 border-[#C9A962] pl-4">
+                            <h4 class="text-white font-medium mb-1">Institutional Relationships</h4>
+                            <p class="text-gray-500 text-sm">Family offices & PE</p>
+                        </div>
+                        <div class="border-l-2 border-[#C9A962] pl-4">
+                            <h4 class="text-white font-medium mb-1">Transaction Structuring</h4>
+                            <p class="text-gray-500 text-sm">Complex M&A</p>
+                        </div>
+                        <div class="border-l-2 border-[#C9A962] pl-4">
+                            <h4 class="text-white font-medium mb-1">Strategic Advisory</h4>
+                            <p class="text-gray-500 text-sm">Capital markets</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-[#C9A962]/20 to-transparent rounded-lg transform rotate-3"></div>
+                    <div class="relative bg-[#141414] p-8 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Current Affiliations</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-[#C9A962]/10 rounded flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="building-2" class="w-6 h-6 text-[#C9A962]"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium text-lg">Chatsworth Securities</h4>
+                                    <p class="text-[#C9A962] text-sm mb-1">Consultant | Jan 2025 – Present</p>
+                                    <p class="text-gray-400 text-sm">Active consultant specializing in capital raises and M&A transactions across technology, biotech, and consumer sectors.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="w-full h-px bg-gradient-to-r from-transparent via-[#C9A962]/30 to-transparent"></div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-[#C9A962]/10 rounded flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="landmark" class="w-6 h-6 text-[#C9A962]"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium text-lg">SilverBear Capital</h4>
+                                    <p class="text-[#C9A962] text-sm mb-1">Consultant | Jun 2024 – Present</p>
+                                    <p class="text-gray-400 text-sm">Advisory role focused on Nasdaq-bound companies across energy, water, electronic payments, and gold mining.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="track-record" class="py-24 bg-[#141414] relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Transaction <span class="text-gold-gradient">Track Record</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Consistent origination and execution across diverse sectors, demonstrating versatility and deep market understanding.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="900">$0M+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Total Capital Raised</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 100ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="15">0+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Capital Raises</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 200ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">$15M-$700M</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Deal Range</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 300ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">6</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Nasdaq IPO Preparations</p>
+                </div>
+            </div>
+
+            <!-- Chatsworth Stats -->
+            <div class="bg-gradient-to-r from-[#C9A962]/10 to-transparent p-8 rounded-lg border border-[#C9A962]/20 mb-8 reveal">
+                <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Chatsworth Securities Performance</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">$225M+</div>
+                        <p class="text-gray-500 text-sm">Total Capital Raises</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Active Engagements</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Sectors Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Mandates Section -->
+    <section id="active-mandates" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Active <span class="text-gold-gradient">Mandates</span></h2>
+                <p class="text-gray-400">Current high-priority engagements across biotech, consumer, and digital sectors</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Life Bio Sciences -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="dna" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">$75M</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Life Bio Sciences</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Capital Raise</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Pioneering longevity biotech co-founded by Harvard's David Sinclair, with FDA approval for the first human trial of partial epigenetic reprogramming therapy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Longevity</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Phase 1 Clinical</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-4 h-4"></i> Boston, MA</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- White Rock Coffee -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="coffee" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">White Rock Coffee</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction where client seeks to become Chairman, bringing massive operational experience to drive significant growth and value creation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Consumer</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Retail</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Value Creation</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Change of Control</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commission Hero -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="mouse-pointer-click" class="w-7 h-7 text--6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Transaction <span class="text-gold-gradient">Track Record</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Consistent origination and execution across diverse sectors, demonstrating versatility and deep market understanding.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="900">$0M+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Total Capital Raised</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 100ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="15">0+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Capital Raises</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 200ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">$15M-$700M</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Deal Range</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 300ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">6</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Nasdaq IPO Preparations</p>
+                </div>
+            </div>
+
+            <!-- Chatsworth Stats -->
+            <div class="bg-gradient-to-r from-[#C9A962]/10 to-transparent p-8 rounded-lg border border-[#C9A962]/20 mb-8 reveal">
+                <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Chatsworth Securities Performance</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">$225M+</div>
+                        <p class="text-gray-500 text-sm">Total Capital Raises</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Active Engagements</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Sectors Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Mandates Section -->
+    <section id="active-mandates" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Active <span class="text-gold-gradient">Mandates</span></h2>
+                <p class="text-gray-400">Current high-priority engagements across biotech, consumer, and digital sectors</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Life Bio Sciences -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="dna" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">$75M</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Life Bio Sciences</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Capital Raise</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Pioneering longevity biotech co-founded by Harvard's David Sinclair, with FDA approval for the first human trial of partial epigenetic reprogramming therapy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Longevity</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Phase 1 Clinical</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-4 h-4"></i> Boston, MA</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- White Rock Coffee -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="coffee" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">White Rock Coffee</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction where client seeks to become Chairman, bringing massive operational experience to drive significant growth and value creation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Consumer</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Retail</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Value Creation</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Change of Control</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commission Hero -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="mouse-pointer-click" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Commission Hero</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction in collaboration with a California-based bank, leveraging combined expertise for optimal transaction structure and execution.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Digital Marketing</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Co-Banking</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Optimal Structure</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="handshake" class="w-4 h-4"></i> Co-Banker</span>
+                            <span class="text-[#C9A962]">Arrangement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Mandates -->
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Riddec</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$50M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">AI and Web3 technology company based in Dubai, positioned at the intersection of artificial intelligence and decentralized technologies.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">AI / Web3</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Dubai, UAE</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Transaction <span class="text-gold-gradient">Track Record</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Consistent origination and execution across diverse sectors, demonstrating versatility and deep market understanding.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="900">$0M+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Total Capital Raised</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 100ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="15">0+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Capital Raises</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 200ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">$15M-$700M</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Deal Range</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 300ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">6</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Nasdaq IPO Preparations</p>
+                </div>
+            </div>
+
+            <!-- Chatsworth Stats -->
+            <div class="bg-gradient-to-r from-[#C9A962]/10 to-transparent p-8 rounded-lg border border-[#C9A962]/20 mb-8 reveal">
+                <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Chatsworth Securities Performance</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">$225M+</div>
+                        <p class="text-gray-500 text-sm">Total Capital Raises</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Active Engagements</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Sectors Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Mandates Section -->
+    <section id="active-mandates" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Active <span class="text-gold-gradient">Mandates</span></h2>
+                <p class="text-gray-400">Current high-priority engagements across biotech, consumer, and digital sectors</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Life Bio Sciences -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="dna" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">$75M</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Life Bio Sciences</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Capital Raise</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Pioneering longevity biotech co-founded by Harvard's David Sinclair, with FDA approval for the first human trial of partial epigenetic reprogramming therapy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Longevity</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Phase 1 Clinical</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-4 h-4"></i> Boston, MA</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- White Rock Coffee -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="coffee" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">White Rock Coffee</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction where client seeks to become Chairman, bringing massive operational experience to drive significant growth and value creation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Consumer</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Retail</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Value Creation</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Change of Control</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commission Hero -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="mouse-pointer-click" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Commission Hero</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction in collaboration with a California-based bank, leveraging combined expertise for optimal transaction structure and execution.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Digital Marketing</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Co-Banking</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Optimal Structure</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="handshake" class="w-4 h-4"></i> Co-Banker</span>
+                            <span class="text-[#C9A962]">Arrangement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Mandates -->
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Riddec</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$50M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">AI and Web3 technology company based in Dubai, positioned at the intersection of artificial intelligence and decentralized technologies.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">AI / Web3</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Dubai, UAE</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Rylti</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$100M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">U.S.-based biotech and AI venture developing cutting-edge solutions at the convergence of life sciences and artificial intelligence.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech / AI</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">United States</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SilverBear Section -->
+    <section class="py-24 bg-[#141414] relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">SilverBear <span class="text-gold-gradient">Capital</span></h2>
+                    <div class="w-16 h-1 bg-[#C9A962] mb-8"></div>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Advisory role focused on Nasdaq-bound companies across energy, water, electronic payments, and gold mining sectors.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962] font-serif text-xl">$</div>
+                            <div>
+                                <p class="text-white font-medium">Capital Raises</p>
+                                <p class="text-gray-500 text-sm">$15M to $700M range</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="git-merge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">M&A Mandates</p>
+                                <p class="text-gray-500 text-sm">Strategic acquisitions and divestitures</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">IPO Preparation</p>
+                                <p class="text-gray-500 text-sm">Public market readiness</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Nasdaq-Bound Companies</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Lintex</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Elvictor</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Trukkin</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">BlueCore</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Transaction <span class="text-gold-gradient">Track Record</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Consistent origination and execution across diverse sectors, demonstrating versatility and deep market understanding.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="900">$0M+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Total Capital Raised</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 100ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="15">0+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Capital Raises</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 200ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">$15M-$700M</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Deal Range</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 300ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">6</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Nasdaq IPO Preparations</p>
+                </div>
+            </div>
+
+            <!-- Chatsworth Stats -->
+            <div class="bg-gradient-to-r from-[#C9A962]/10 to-transparent p-8 rounded-lg border border-[#C9A962]/20 mb-8 reveal">
+                <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Chatsworth Securities Performance</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">$225M+</div>
+                        <p class="text-gray-500 text-sm">Total Capital Raises</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Active Engagements</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Sectors Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Mandates Section -->
+    <section id="active-mandates" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Active <span class="text-gold-gradient">Mandates</span></h2>
+                <p class="text-gray-400">Current high-priority engagements across biotech, consumer, and digital sectors</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Life Bio Sciences -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="dna" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">$75M</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Life Bio Sciences</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Capital Raise</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Pioneering longevity biotech co-founded by Harvard's David Sinclair, with FDA approval for the first human trial of partial epigenetic reprogramming therapy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Longevity</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Phase 1 Clinical</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-4 h-4"></i> Boston, MA</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- White Rock Coffee -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="coffee" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">White Rock Coffee</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction where client seeks to become Chairman, bringing massive operational experience to drive significant growth and value creation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Consumer</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Retail</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Value Creation</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Change of Control</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commission Hero -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="mouse-pointer-click" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Commission Hero</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction in collaboration with a California-based bank, leveraging combined expertise for optimal transaction structure and execution.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Digital Marketing</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Co-Banking</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Optimal Structure</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="handshake" class="w-4 h-4"></i> Co-Banker</span>
+                            <span class="text-[#C9A962]">Arrangement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Mandates -->
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Riddec</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$50M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">AI and Web3 technology company based in Dubai, positioned at the intersection of artificial intelligence and decentralized technologies.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">AI / Web3</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Dubai, UAE</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Rylti</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$100M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">U.S.-based biotech and AI venture developing cutting-edge solutions at the convergence of life sciences and artificial intelligence.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech / AI</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">United States</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SilverBear Section -->
+    <section class="py-24 bg-[#141414] relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">SilverBear <span class="text-gold-gradient">Capital</span></h2>
+                    <div class="w-16 h-1 bg-[#C9A962] mb-8"></div>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Advisory role focused on Nasdaq-bound companies across energy, water, electronic payments, and gold mining sectors.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962] font-serif text-xl">$</div>
+                            <div>
+                                <p class="text-white font-medium">Capital Raises</p>
+                                <p class="text-gray-500 text-sm">$15M to $700M range</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="git-merge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">M&A Mandates</p>
+                                <p class="text-gray-500 text-sm">Strategic acquisitions and divestitures</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">IPO Preparation</p>
+                                <p class="text-gray-500 text-sm">Public market readiness</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Nasdaq-Bound Companies</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Lintex</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Elvictor</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Trukkin</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">BlueCore</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Dastgyr</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">EEL Energy</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-[#C9A962]/5 rounded border border-[#C9A962]/20">
+                            <p class="text-[#C9A962] text-sm text-center">
+                                <i data-lucide="award" class="w-4 h-4 inline mr-2"></i>
+                                Recognized for bridging capital between high-growth ventures and international investors
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sector Expertise -->
+    <section id="expertise" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Sector <span class="text-gold-gradient">Expertise</span></h2>
+                <p class="text-gray-400">Deep domain knowledge across six core sectors</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Energy -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="fuel" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Energy & Natural Resources</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Oil & Gas</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Gold Mining</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Senator-level relationships</li>
+                    </ul>
+                </div>
+
+                <!-- Water -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 50ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="droplets" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Water & Infrastructure</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Water Production</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Utilities</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Infrastructure Development</li>
+                    </ul>
+                </div>
+
+                <!-- Technology -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="cpu" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Technology & Innovation</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Artificial Intelligence</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Web3 & Blockchain</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>FinTech</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">$225M+ in tech raises</p>
+                    </div>
+                </div>
+
+                <!-- Consumer -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 150ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shopping-bag" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Consumer & Retail</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Coffee & Beverages</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Direct-to-Consumer</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Digital Marketing</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">Control buyout expertise</p>
+                    </div>
+                </div>
+
+                <!-- Financial Services -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="landmark" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Financial Services</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Hedge Funds</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Electronic Payments</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Capital Markets</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Transaction <span class="text-gold-gradient">Track Record</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Consistent origination and execution across diverse sectors, demonstrating versatility and deep market understanding.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="900">$0M+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Total Capital Raised</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 100ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="15">0+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Capital Raises</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 200ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">$15M-$700M</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Deal Range</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 300ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">6</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Nasdaq IPO Preparations</p>
+                </div>
+            </div>
+
+            <!-- Chatsworth Stats -->
+            <div class="bg-gradient-to-r from-[#C9A962]/10 to-transparent p-8 rounded-lg border border-[#C9A962]/20 mb-8 reveal">
+                <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Chatsworth Securities Performance</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">$225M+</div>
+                        <p class="text-gray-500 text-sm">Total Capital Raises</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Active Engagements</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Sectors Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Mandates Section -->
+    <section id="active-mandates" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Active <span class="text-gold-gradient">Mandates</span></h2>
+                <p class="text-gray-400">Current high-priority engagements across biotech, consumer, and digital sectors</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Life Bio Sciences -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="dna" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">$75M</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Life Bio Sciences</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Capital Raise</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Pioneering longevity biotech co-founded by Harvard's David Sinclair, with FDA approval for the first human trial of partial epigenetic reprogramming therapy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Longevity</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Phase 1 Clinical</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-4 h-4"></i> Boston, MA</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- White Rock Coffee -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="coffee" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">White Rock Coffee</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction where client seeks to become Chairman, bringing massive operational experience to drive significant growth and value creation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Consumer</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Retail</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Value Creation</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Change of Control</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commission Hero -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="mouse-pointer-click" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Commission Hero</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction in collaboration with a California-based bank, leveraging combined expertise for optimal transaction structure and execution.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Digital Marketing</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Co-Banking</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Optimal Structure</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="handshake" class="w-4 h-4"></i> Co-Banker</span>
+                            <span class="text-[#C9A962]">Arrangement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Mandates -->
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Riddec</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$50M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">AI and Web3 technology company based in Dubai, positioned at the intersection of artificial intelligence and decentralized technologies.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">AI / Web3</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Dubai, UAE</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Rylti</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$100M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">U.S.-based biotech and AI venture developing cutting-edge solutions at the convergence of life sciences and artificial intelligence.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech / AI</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">United States</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SilverBear Section -->
+    <section class="py-24 bg-[#141414] relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">SilverBear <span class="text-gold-gradient">Capital</span></h2>
+                    <div class="w-16 h-1 bg-[#C9A962] mb-8"></div>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Advisory role focused on Nasdaq-bound companies across energy, water, electronic payments, and gold mining sectors.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962] font-serif text-xl">$</div>
+                            <div>
+                                <p class="text-white font-medium">Capital Raises</p>
+                                <p class="text-gray-500 text-sm">$15M to $700M range</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="git-merge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">M&A Mandates</p>
+                                <p class="text-gray-500 text-sm">Strategic acquisitions and divestitures</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">IPO Preparation</p>
+                                <p class="text-gray-500 text-sm">Public market readiness</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Nasdaq-Bound Companies</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Lintex</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Elvictor</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Trukkin</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">BlueCore</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Dastgyr</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">EEL Energy</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-[#C9A962]/5 rounded border border-[#C9A962]/20">
+                            <p class="text-[#C9A962] text-sm text-center">
+                                <i data-lucide="award" class="w-4 h-4 inline mr-2"></i>
+                                Recognized for bridging capital between high-growth ventures and international investors
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sector Expertise -->
+    <section id="expertise" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Sector <span class="text-gold-gradient">Expertise</span></h2>
+                <p class="text-gray-400">Deep domain knowledge across six core sectors</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Energy -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="fuel" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Energy & Natural Resources</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Oil & Gas</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Gold Mining</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Senator-level relationships</li>
+                    </ul>
+                </div>
+
+                <!-- Water -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 50ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="droplets" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Water & Infrastructure</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Water Production</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Utilities</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Infrastructure Development</li>
+                    </ul>
+                </div>
+
+                <!-- Technology -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="cpu" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Technology & Innovation</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Artificial Intelligence</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Web3 & Blockchain</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>FinTech</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">$225M+ in tech raises</p>
+                    </div>
+                </div>
+
+                <!-- Consumer -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 150ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shopping-bag" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Consumer & Retail</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Coffee & Beverages</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Direct-to-Consumer</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Digital Marketing</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">Control buyout expertise</p>
+                    </div>
+                </div>
+
+                <!-- Financial Services -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="landmark" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Financial Services</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Hedge Funds</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Electronic Payments</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Capital Markets</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">IPO preparation expertise</p>
+                    </div>
+                </div>
+
+                <!-- Life Sciences -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 250ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Life Sciences</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Longevity Research</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Therapeutics</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Clinical Development</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">Harvard-affiliated companies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Network -->
+    <section id="network" class="py-24 bg-[#141414] relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Global <span class="text-gold-gradient">Network</span></h2>
+                <p class="text-gray-400">Deep relationships across four continents</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- United States -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="flag" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">United States</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">New York</p>
+                            <p class="text-gray-500 text-xs">Institutional investors, investment banks</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">California</p>
+                            <p class="text-gray-500 text-xs">Tech investors, venture capital</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Texas</p>
+                            <p class="text-gray-500 text-xs">Energy sector, private equity</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- European Union -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="globe-2" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">European Union</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Strategic Investors</p>
+                            <p class="text-gray-500 text-xs">Corporate development teams</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Private Equity</p>
+                            <p class="text-gray-500 text-xs">Mid-market and large-cap funds</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Family Offices</p>
+                            <p class="text-gray-500 text-xs">Multi-generational wealth</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UAE -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="building" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">UAE</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Dubai</p>
+                            <p class="text-gray-500 text-xs">Sovereign wealth, developers</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Abu Dhabi</p>
+                            <p class="text-gray-500 text-xs">Government-related entities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- United Kingdom -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal" style="transition-delay: 300ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="crown" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">United Kingdom</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">London</p>
+                            <p class="text-gray-500 text-xs">Private equity, family offices, SWFs</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Legal Network</p>
+                            <p class="text-gray-500 text-xs">Durham University connections</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Regional HNWIs</p>
+                            <p class="text-gray-500 text-xs">Ultra-high-net-worth individuals</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center reveal">
+                <p class="text-gray-400 text-sm max-w-2xl mx-auto">
+                    <span class="text-[#C9A962]">Cross-Border Capabilities:</span> Cultural fluency and regulatory knowledge enable seamless execution of complex international transactions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wolfline Capital Experience -->
+    <section class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] rounded-2xl p-8 md:p-12 border border-[#C9A962]/20 reveal">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="font-serif text-3xl md:text-4xl text-white mb-4">Previous Role: <span class="text-gold-gradient">Wolfline Capital</span></h2>
+                        <p class="text-[#C9A962] mb-6">Client Manager & Advisor | 2022 – 2025</p>
+                        <p class="text-gray-400 mb-8">
+                            Originated and managed high-value cross-border transactions in oil, gas, hedge funds, and electronic payments.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-[#C9A962] mt-0.5"></i>
+                                <div>
+                                    <p class="text-white font-medium">Transaction Origination</p>
+                                    <p class="text-gray-500 text-sm">Identified and developed deal opportunities across multiple sectors</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-[#C9A962] mt-0.5"></i>
+                                <div>
+                                    <p class="text-white font-medium">Deal Management</p>
+                                    <p class="text-gray-500 text-sm">End-to-end oversight from initial contact to closing</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-[#C9A962] mt-0.5"></i>
+                                <div>
+                                    <p class="text-white font-medium">Cross-Border Execution</p>
+                                    <p class="text-gray-500 text-sm">Navigated international regulatory and cultural complexities</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#0A0A0A] p-8 rounded-lg border border-gray-800">
+                        <h3 class="text-white font-medium mb-6 flex items-center gap-2">
+                            <i data-lucide="users" class="w-5 h-5 text-[#C9A962]"></i>
+                            Key Relationships
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-[#141414] rounded border-l-2 border-[#C9A962]">
+                                <p class="text-white font-medium">U.S. Senator Harry Teague</p>
+                                <p class="text-gray-500 text-sm">Senior policymakers engagement</p>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 mt-6">
+                                <div class="text-center p-3 bg-[#141414] rounded">
+                                    <i data-lucide="flag" class="w-5 h-5 text-[#C9A962] mx-auto mb-2"></i>
+                                    <p class="text-xs text-gray-400">United States</p>
+                                </div>
+                                <div class="text-center p-3 bg-[#141414] rounded">
+                                    <i data-lucide="globe-2" class="w-5 h-5 text-[#C9A962] mx-auto mb-2"></i>
+                                    <p class="text-xs text-gray-400">European Union</p>
+                                </div>
+                                <div class="text-center p-3 bg-[#141414] rounded">
+                                    <i data-lucide="building-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Transaction <span class="text-gold-gradient">Track Record</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Consistent origination and execution across diverse sectors, demonstrating versatility and deep market understanding.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="900">$0M+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Total Capital Raised</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 100ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2 stat-number" data-target="15">0+</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Capital Raises</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 200ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">$15M-$700M</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Deal Range</p>
+                </div>
+                <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal text-center" style="transition-delay: 300ms;">
+                    <div class="text-5xl font-serif text-gold-gradient mb-2">6</div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Nasdaq IPO Preparations</p>
+                </div>
+            </div>
+
+            <!-- Chatsworth Stats -->
+            <div class="bg-gradient-to-r from-[#C9A962]/10 to-transparent p-8 rounded-lg border border-[#C9A962]/20 mb-8 reveal">
+                <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Chatsworth Securities Performance</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">$225M+</div>
+                        <p class="text-gray-500 text-sm">Total Capital Raises</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Active Engagements</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-serif text-white mb-1">3</div>
+                        <p class="text-gray-500 text-sm">Sectors Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Mandates Section -->
+    <section id="active-mandates" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Active <span class="text-gold-gradient">Mandates</span></h2>
+                <p class="text-gray-400">Current high-priority engagements across biotech, consumer, and digital sectors</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Life Bio Sciences -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="dna" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">$75M</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Life Bio Sciences</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Capital Raise</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Pioneering longevity biotech co-founded by Harvard's David Sinclair, with FDA approval for the first human trial of partial epigenetic reprogramming therapy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Longevity</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Phase 1 Clinical</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-4 h-4"></i> Boston, MA</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- White Rock Coffee -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="coffee" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">White Rock Coffee</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction where client seeks to become Chairman, bringing massive operational experience to drive significant growth and value creation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Consumer</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Retail</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Value Creation</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Change of Control</span>
+                            <span class="text-[#C9A962]">Lead Banker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commission Hero -->
+                <div class="group relative bg-[#141414] rounded-lg overflow-hidden border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#C9A962]/5 rounded-full blur-3xl transform translate-x-16 -translate-y-16"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center">
+                                <i data-lucide="mouse-pointer-click" class="w-7 h-7 text-[#C9A962]"></i>
+                            </div>
+                            <span class="text-2xl font-serif text-gold-gradient">Control</span>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Commission Hero</h3>
+                        <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-4">Buyout Transaction</p>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Control buyout transaction in collaboration with a California-based bank, leveraging combined expertise for optimal transaction structure and execution.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Digital Marketing</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Co-Banking</span>
+                            <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Optimal Structure</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 border-t border-gray-800 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="handshake" class="w-4 h-4"></i> Co-Banker</span>
+                            <span class="text-[#C9A962]">Arrangement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Mandates -->
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Riddec</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$50M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">AI and Web3 technology company based in Dubai, positioned at the intersection of artificial intelligence and decentralized technologies.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">AI / Web3</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Dubai, UAE</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-serif text-white">Rylti</h3>
+                        <span class="text-2xl font-serif text-gold-gradient">$100M</span>
+                    </div>
+                    <p class="text-[#C9A962] text-sm uppercase tracking-wider mb-3">Capital Raise</p>
+                    <p class="text-gray-400 text-sm mb-4">U.S.-based biotech and AI venture developing cutting-edge solutions at the convergence of life sciences and artificial intelligence.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">Biotech / AI</span>
+                        <span class="px-3 py-1 bg-[#C9A962]/10 text-[#C9A962] text-xs rounded-full">United States</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SilverBear Section -->
+    <section class="py-24 bg-[#141414] relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">SilverBear <span class="text-gold-gradient">Capital</span></h2>
+                    <div class="w-16 h-1 bg-[#C9A962] mb-8"></div>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Advisory role focused on Nasdaq-bound companies across energy, water, electronic payments, and gold mining sectors.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962] font-serif text-xl">$</div>
+                            <div>
+                                <p class="text-white font-medium">Capital Raises</p>
+                                <p class="text-gray-500 text-sm">$15M to $700M range</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="git-merge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">M&A Mandates</p>
+                                <p class="text-gray-500 text-sm">Strategic acquisitions and divestitures</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#C9A962]/10 flex items-center justify-center text-[#C9A962]">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">IPO Preparation</p>
+                                <p class="text-gray-500 text-sm">Public market readiness</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Nasdaq-Bound Companies</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Lintex</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Elvictor</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Trukkin</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">BlueCore</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">Dastgyr</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 hover:border-[#C9A962]/30 transition-colors">
+                                <p class="text-white font-medium">EEL Energy</p>
+                                <p class="text-gray-500 text-xs mt-1">IPO Pipeline</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-[#C9A962]/5 rounded border border-[#C9A962]/20">
+                            <p class="text-[#C9A962] text-sm text-center">
+                                <i data-lucide="award" class="w-4 h-4 inline mr-2"></i>
+                                Recognized for bridging capital between high-growth ventures and international investors
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sector Expertise -->
+    <section id="expertise" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Sector <span class="text-gold-gradient">Expertise</span></h2>
+                <p class="text-gray-400">Deep domain knowledge across six core sectors</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Energy -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="fuel" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Energy & Natural Resources</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Oil & Gas</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Gold Mining</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Senator-level relationships</li>
+                    </ul>
+                </div>
+
+                <!-- Water -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 50ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="droplets" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Water & Infrastructure</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Water Production</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Utilities</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Infrastructure Development</li>
+                    </ul>
+                </div>
+
+                <!-- Technology -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="cpu" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Technology & Innovation</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Artificial Intelligence</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Web3 & Blockchain</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>FinTech</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">$225M+ in tech raises</p>
+                    </div>
+                </div>
+
+                <!-- Consumer -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 150ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shopping-bag" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Consumer & Retail</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Coffee & Beverages</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Direct-to-Consumer</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Digital Marketing</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">Control buyout expertise</p>
+                    </div>
+                </div>
+
+                <!-- Financial Services -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="landmark" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Financial Services</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Hedge Funds</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Electronic Payments</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Capital Markets</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">IPO preparation expertise</p>
+                    </div>
+                </div>
+
+                <!-- Life Sciences -->
+                <div class="group p-8 bg-[#141414] rounded-lg border border-gray-800 hover:border-[#C9A962]/30 transition-all duration-300 reveal" style="transition-delay: 250ms;">
+                    <div class="w-14 h-14 bg-[#C9A962]/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-7 h-7 text-[#C9A962]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Life Sciences</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Longevity Research</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Therapeutics</li>
+                        <li class="flex items-center gap-2"><span class="w-1 h-1 bg-[#C9A962] rounded-full"></span>Clinical Development</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-[#C9A962] text-xs font-medium">Harvard-affiliated companies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Network -->
+    <section id="network" class="py-24 bg-[#141414] relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Global <span class="text-gold-gradient">Network</span></h2>
+                <p class="text-gray-400">Deep relationships across four continents</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- United States -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="flag" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">United States</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">New York</p>
+                            <p class="text-gray-500 text-xs">Institutional investors, investment banks</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">California</p>
+                            <p class="text-gray-500 text-xs">Tech investors, venture capital</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Texas</p>
+                            <p class="text-gray-500 text-xs">Energy sector, private equity</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- European Union -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="globe-2" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">European Union</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Strategic Investors</p>
+                            <p class="text-gray-500 text-xs">Corporate development teams</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Private Equity</p>
+                            <p class="text-gray-500 text-xs">Mid-market and large-cap funds</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Family Offices</p>
+                            <p class="text-gray-500 text-xs">Multi-generational wealth</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UAE -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="building" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">UAE</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Dubai</p>
+                            <p class="text-gray-500 text-xs">Sovereign wealth, developers</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Abu Dhabi</p>
+                            <p class="text-gray-500 text-xs">Government-related entities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- United Kingdom -->
+                <div class="bg-[#0A0A0A] p-6 rounded-lg border border-[#C9A962]/20 reveal" style="transition-delay: 300ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#C9A962]/10 rounded-full flex items-center justify-center">
+                            <i data-lucide="crown" class="w-5 h-5 text-[#C9A962]"></i>
+                        </div>
+                        <h3 class="text-lg font-serif text-white">United Kingdom</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">London</p>
+                            <p class="text-gray-500 text-xs">Private equity, family offices, SWFs</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Legal Network</p>
+                            <p class="text-gray-500 text-xs">Durham University connections</p>
+                        </div>
+                        <div>
+                            <p class="text-[#C9A962] text-sm font-medium mb-1">Regional HNWIs</p>
+                            <p class="text-gray-500 text-xs">Ultra-high-net-worth individuals</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center reveal">
+                <p class="text-gray-400 text-sm max-w-2xl mx-auto">
+                    <span class="text-[#C9A962]">Cross-Border Capabilities:</span> Cultural fluency and regulatory knowledge enable seamless execution of complex international transactions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wolfline Capital Experience -->
+    <section class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-[#141414] to-[#0A0A0A] rounded-2xl p-8 md:p-12 border border-[#C9A962]/20 reveal">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="font-serif text-3xl md:text-4xl text-white mb-4">Previous Role: <span class="text-gold-gradient">Wolfline Capital</span></h2>
+                        <p class="text-[#C9A962] mb-6">Client Manager & Advisor | 2022 – 2025</p>
+                        <p class="text-gray-400 mb-8">
+                            Originated and managed high-value cross-border transactions in oil, gas, hedge funds, and electronic payments.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-[#C9A962] mt-0.5"></i>
+                                <div>
+                                    <p class="text-white font-medium">Transaction Origination</p>
+                                    <p class="text-gray-500 text-sm">Identified and developed deal opportunities across multiple sectors</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-[#C9A962] mt-0.5"></i>
+                                <div>
+                                    <p class="text-white font-medium">Deal Management</p>
+                                    <p class="text-gray-500 text-sm">End-to-end oversight from initial contact to closing</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-[#C9A962] mt-0.5"></i>
+                                <div>
+                                    <p class="text-white font-medium">Cross-Border Execution</p>
+                                    <p class="text-gray-500 text-sm">Navigated international regulatory and cultural complexities</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#0A0A0A] p-8 rounded-lg border border-gray-800">
+                        <h3 class="text-white font-medium mb-6 flex items-center gap-2">
+                            <i data-lucide="users" class="w-5 h-5 text-[#C9A962]"></i>
+                            Key Relationships
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-[#141414] rounded border-l-2 border-[#C9A962]">
+                                <p class="text-white font-medium">U.S. Senator Harry Teague</p>
+                                <p class="text-gray-500 text-sm">Senior policymakers engagement</p>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 mt-6">
+                                <div class="text-center p-3 bg-[#141414] rounded">
+                                    <i data-lucide="flag" class="w-5 h-5 text-[#C9A962] mx-auto mb-2"></i>
+                                    <p class="text-xs text-gray-400">United States</p>
+                                </div>
+                                <div class="text-center p-3 bg-[#141414] rounded">
+                                    <i data-lucide="globe-2" class="w-5 h-5 text-[#C9A962] mx-auto mb-2"></i>
+                                    <p class="text-xs text-gray-400">European Union</p>
+                                </div>
+                                <div class="text-center p-3 bg-[#141414] rounded">
+                                    <i data-lucide="building" class="w-5 h-5 text-[#C9A962] mx-auto mb-2"></i>
+                                    <p class="text-xs text-gray-400">UAE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Credentials -->
+    <section class="py-24 bg-[#141414]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#C9A962]/10 rounded-full border border-[#C9A962]/20 mb-6">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-[#C9A962]"></i>
+                        <span class="text-[#C9A962] text-sm uppercase tracking-wider">Education</span>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Durham <span class="text-gold-gradient">University</span></h2>
+                    <p class="text-2xl text-gray-300 mb-4">Master of Law (LL.M.)</p>
+                    <p class="text-gray-400 mb-8">Cross-border transaction law, international regulatory frameworks, and M&A legal structures.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-[#C9A962]"></i>
+                            <span>Securities and capital markets law</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-[#C9A962]"></i>
+                            <span>Multi-jurisdictional compliance</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-[#C9A962]"></i>
+                            <span>Cross-border transaction law</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-[#C9A962]"></i>
+                            <span>M&A legal structures</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-[#0A0A0A] p-8 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-6 font-medium">Legal Advantage</h3>
+                        <p class="text-gray-400 mb-6">Legal background provides unique advantage in transaction execution:</p>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 text-center">
+                                <i data-lucide="scale" class="w-6 h-6 text-[#C9A962] mx-auto mb-2"></i>
+                                <p class="text-white text-sm font-medium">Transaction Structuring</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 text-center">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-[#C9A962] mx-auto mb-2"></i>
+                                <p class="text-white text-sm font-medium">Risk Assessment</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 text-center">
+                                <i data-lucide="file-check" class="w-6 h-6 text-[#C9A962] mx-auto mb-2"></i>
+                                <p class="text-white text-sm font-medium">Regulatory Navigation</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] rounded border border-gray-800 text-center">
+                                <i data-lucide="award" class="w-6 h-6 text-[#C9A962] mx-auto mb-2"></i>
+                                <p class="text-white text-sm font-medium">Ethical Excellence</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-[#C9A962]/5 rounded border border-[#C9A962]/20">
+                            <p class="text-[#C9A962] text-sm text-center">
+                                Committed to the highest ethical standards and professional integrity
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-[#0A0A0A] relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#C9A962]/5 to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10 text-center">
+            <div class="reveal">
+                <h2 class="font-serif text-4xl md:text-6xl text-white mb-6">Strategic <span class="text-gold-gradient">Partnership</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#C9A962] to-transparent mx-auto mb-8"></div>
+                <p class="text-xl text-gray-400 mb-12">Let's Explore Opportunities Together</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12 text-left">
+                    <div class="bg-[#141414] p-6 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-4 font-medium">Value Proposition</h3>
+                        <ul class="space-y-3 text-gray-300 text-sm">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-[#C9A962]"></i>
+                                Proven Track Record: $900M+ in capital raises
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-[#C9A962]"></i>
+                                Global Network: US, UK, EU, UAE relationships
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-[#C9A962]"></i>
+                                Institutional Access: Family offices, PE, SWFs
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-[#C9A962]"></i>
+                                Execution Excellence: Precision and integrity
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-[#141414] p-6 rounded-lg border border-[#C9A962]/20">
+                        <h3 class="text-[#C9A962] uppercase tracking-widest text-sm mb-4 font-medium">Collaboration Opportunities</h3>
+                        <ul class="space-y-3 text-gray-300 text-sm">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-[#C9A962]"></i>
+                                Capital raises ($15M - $700M+)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-[#C9A962]"></i>
+                                M&A advisory and execution
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-[#C9A962]"></i>
+                                Control buyout transactions
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-[#C9A962]"></i>
+                                IPO preparation and execution
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="px-8 py-4 bg-[#C9A962] text-black font-medium rounded hover:bg-[#E5D4A1] transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        Initiate Discussion
+                    </button>
+                    <button class="px-8 py-4 border border-[#C9A962] text-[#C9A962] font-medium rounded hover:bg-[#C9A962]/10 transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        Download Credentials
+                    </button>
+                </div>
+            </div>
+       
